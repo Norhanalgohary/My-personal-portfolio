@@ -2323,7 +2323,7 @@
             aria-label="مؤشرات التوصيات"
           >
             <button
-              class="carousel-indicator w-3 h-3 rounded-full bg-slate-400 bg-accent transition-all duration-300 hover:scale-125 cursor-pointer"
+              class="carousel-indicator ind1 w-3 h-3 rounded-full bg-slate-400 bg-accent transition-all duration-300 hover:scale-125 cursor-pointer"
               data-index="0"
               role="tab"
               aria-label="التوصية 1"
@@ -2331,7 +2331,7 @@
               type="button"
             ></button>
             <button
-              class="carousel-indicator w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300 hover:scale-125 cursor-pointer"
+              class="carousel-indicator ind2 w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300 hover:scale-125 cursor-pointer"
               data-index="1"
               role="tab"
               aria-label="التوصية 2"
@@ -2339,7 +2339,7 @@
               type="button"
             ></button>
             <button
-              class="carousel-indicator w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300 hover:scale-125 cursor-pointer"
+              class="carousel-indicator ind3 w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300 hover:scale-125 cursor-pointer"
               data-index="2"
               role="tab"
               aria-label="التوصية 3"
@@ -2347,7 +2347,7 @@
               type="button"
             ></button>
             <button
-              class="carousel-indicator w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300 hover:scale-125 cursor-pointer"
+              class="carousel-indicator ind4 w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300 hover:scale-125 cursor-pointer"
               data-index="3"
               role="tab"
               aria-label="التوصية 4"
@@ -3104,6 +3104,7 @@
                 role="radio"
                 aria-checked="false"
                 type="button"
+                id="alexbtn"
               >
                 <span
                   class="font-alexandria block text-lg font-bold text-slate-800 dark:text-slate-200 group-hover:text-primary transition-colors mb-1"
@@ -3112,7 +3113,7 @@
                 <span class="text-xs text-slate-400">Alexandria</span>
                 <div
                   class="absolute top-1/2 left-4 transform -translate-y-1/2 opacity-0 group-[.active]:opacity-100 text-primary transition-opacity"
-                  aria-hidden="true"
+                  aria-hidden="true" id="alexchk"
                 >
                   <i class="fa-solid fa-check-circle text-xl"></i>
                 </div>
@@ -3124,6 +3125,7 @@
                 role="radio"
                 aria-checked="true"
                 type="button"
+                id="defultbtn"
               >
                 <span
                   class="font-tajawal block text-lg font-bold text-slate-800 dark:text-slate-200 group-hover:text-primary transition-colors mb-1"
@@ -3132,7 +3134,7 @@
                 <span class="text-xs text-slate-400">الخط الافتراضي</span>
                 <div
                   class="absolute top-1/2 left-4 transform -translate-y-1/2 opacity-0 group-[.active]:opacity-100 text-primary transition-opacity"
-                  aria-hidden="true"
+                  aria-hidden="true" id="defchk"
                 >
                   <i class="fa-solid fa-check-circle text-xl"></i>
                 </div>
@@ -3144,6 +3146,7 @@
                 role="radio"
                 aria-checked="false"
                 type="button"
+                id="cairobtn"
               >
                 <span
                   class="font-cairo block text-lg font-bold text-slate-800 dark:text-slate-200 group-hover:text-primary transition-colors mb-1"
@@ -3152,7 +3155,7 @@
                 <span class="text-xs text-slate-400">Cairo</span>
                 <div
                   class="absolute top-1/2 left-4 transform -translate-y-1/2 opacity-0 group-[.active]:opacity-100 text-primary transition-opacity"
-                  aria-hidden="true"
+                  aria-hidden="true" id="cairochk"
                 >
                   <i class="fa-solid fa-check-circle text-xl"></i>
                 </div>
@@ -3177,6 +3180,12 @@
               id="theme-colors-grid"
               aria-label="اختيار لون الثيم"
             >
+                <div style="width: 50px; height: 50px; border-radius: 50%; background-color: #6366f1;" id="colorPurple"></div>
+                <div style="width: 50px; height: 50px; border-radius: 50%; background-image: linear-gradient(150deg,#ec4899,#fb923c,#f97316);" id="colorTropical"></div>
+                <div style="width: 50px; height: 50px; border-radius: 50%; background-image: linear-gradient(150deg,#34d399,#10b981,#059669);" id="colorGreen"></div>
+                <div style="width: 50px; height: 50px; border-radius: 50%; background-image: linear-gradient(150deg,#22d3ee,#06b6d4,#3b82f6);" id="colorBlue"></div>
+                <div style="width: 50px; height: 50px; border-radius: 50%; background-image: linear-gradient(150deg,#ef4444,#fb7185,#f43f5e);" id="colorRed"></div>
+                <div style="width: 50px; height: 50px; border-radius: 50%; background-image: linear-gradient(150deg,#fbbf24,#f59e0b,#ea580c);" id="colorOrange"></div>
               <!-- Javascript will populate this -->
             </div>
           </div>
