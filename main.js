@@ -32,91 +32,79 @@ var cards = Array.from(document.querySelectorAll(".testimonial-card"))
 var carousel = document.getElementById("testimonials-carousel")
 var index = 0;
 var maxIndex = cards.length - 3;
-var indicator =Array.from( document.querySelectorAll(".carousel-indicator"))
+var indicator = Array.from(document.querySelectorAll(".carousel-indicator"))
+var indicator1 = document.querySelector(".ind1")
 var indicator2 = document.querySelector(".ind2")
 var indicator3 = document.querySelector(".ind3")
 var indicator4 = document.querySelector(".ind4")
+var mainnav = document.querySelector(".mainsec")
+var herosec = document.getElementById("hero-section")
+var aboutsec = document.getElementById("about")
+var abtnav = document.querySelector(".abt")
+var portfnav = document.querySelector(".portf")
+var portsec = document.getElementById("portfolio")
+var expnav = document.querySelector(".exp")
+var expsec = document.getElementById("experience")
+var testnav = document.querySelector(".test")
+var testsec = document.getElementById("testimonials")
+var contnav = document.querySelector(".cont")
+var contsec = document.getElementById("contact")
+var itemweb = document.querySelector(".web")
+var btns = document.querySelectorAll(".portfolio-filter")
+var cards = document.querySelectorAll(".portfolio-item")
 
+// for navbar links
+const options = {
+    threshold: 0.5
+};
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
 
+        if (entry.target === herosec) {
+            mainnav.classList.toggle("text-xl", entry.isIntersecting);
+            mainnav.classList.toggle("text-lg", !entry.isIntersecting);
+            mainnav.classList.toggle("active", entry.isIntersecting);
+        }
+        if (entry.target === aboutsec) {
+            abtnav.classList.toggle("text-xl", entry.isIntersecting);
+            abtnav.classList.toggle("text-lg", !entry.isIntersecting);
+            abtnav.classList.toggle("active", entry.isIntersecting);
 
+        }
+        if (entry.target === portsec) {
+            portfnav.classList.toggle("text-xl", entry.isIntersecting);
+            portfnav.classList.toggle("text-lg", !entry.isIntersecting);
+            portfnav.classList.toggle("active", entry.isIntersecting);
+        }
+        if (entry.target === expsec) {
+            expnav.classList.toggle("text-xl", entry.isIntersecting);
+            expnav.classList.toggle("text-lg", !entry.isIntersecting);
+            expnav.classList.toggle("active", entry.isIntersecting);
+        }
+        if (entry.target === testsec) {
+            testnav.classList.toggle("text-xl", entry.isIntersecting);
+            testnav.classList.toggle("text-lg", !entry.isIntersecting);
+            testnav.classList.toggle("active", entry.isIntersecting);
+        }
+        if (entry.target === contsec) {
+            contnav.classList.toggle("text-xl", entry.isIntersecting);
+            contnav.classList.toggle("text-lg", !entry.isIntersecting);
+            contnav.classList.toggle("active", entry.isIntersecting);
+        }
+        if (entry.target === footer) {
+            button.style.display = entry.isIntersecting ? "block" : "none";
+        }
 
-
-
-// for the carousel
-nextbtn.addEventListener("click", function () {
-    console.log(indicator)
-     if (index < maxIndex) {
-        index++;
-    } else {
-        index = 0;
-    }
-    carousel.style.transform = `translateX(${index * 33.33}%)`;
-    for(var i=0 ;i<indicator.length;i++){
-        
-     indicator[i].style.backgroundColor=""
-    }
-      indicator[index].style.backgroundColor="red"
-   
+    });
 
 });
-// indicator.addEventListener("click", function () {
-//     if (index < maxIndex) {
-//         index++;
-//     } else {
-//         index = 0;
-//     }
-//     carousel.style.transform = `translateX(${index * 33.33}%)`;
-
-// });
-// indicator2.addEventListener("click", function () {
-//     if (index < maxIndex) {
-//         index++;
-//         carousel.style.transform = `translateX(33.33%)`;
-//     } else {
-//         index = 0;
-//     }
-    
-
-// });
-// indicator3.addEventListener("click", function () {
-//     if (index < maxIndex) {
-//         index++;
-//         carousel.style.transform = `translateX(${index * 33.33}%)`;
-//     } else {
-//         index = 0;
-//     }
-//      carousel.style.transform = `translateX(33.33%)`;
-
-// });
-// indicator4.addEventListener("click", function () {
-//     if (index < maxIndex) {
-//         index++;
-//         carousel.style.transform = `translateX(${index * 33.33}%)`;
-//     } else {
-//         index = 0;
-//     }
-    
-//  carousel.style.transform = `translateX(33.33%)`;
-// });
-
-prevbtn.addEventListener("click", function () {
-    if (index > 0) {
-        index--;
-    } else {
-        index = 3;
-    }
-    carousel.style.transform = `translateX(${index * 33.33}%)`;
-     for(var i=0 ;i<indicator.length;i++){
-        
-     indicator[i].style.backgroundColor=""
-    }
-      indicator[index].style.backgroundColor="red"
-});
-
-
-
-
-
+observer.observe(herosec);
+observer.observe(aboutsec);
+observer.observe(portsec);
+observer.observe(expsec);
+observer.observe(testsec);
+observer.observe(contsec);
+observer.observe(footer);
 
 
 // for the theme color
@@ -209,18 +197,6 @@ colorOrange.addEventListener("click", function () {
         "#fbbf24"
     );
 })
-
-
-// for to the top button
-new IntersectionObserver(([entry]) => {
-    button.style.display = entry.isIntersecting ? "block" : "none";
-}).observe(footer);
-
-const options = { root: null, threshold: 0 }
-
-const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { button.style.display = 'block'; } else { button.style.display = 'none'; } }); }, options);
-observer.observe(footer);
-
 
 
 // for sidebar and theme
@@ -353,23 +329,99 @@ themeButton.addEventListener('click', function () {
 
 
 
+// for the carousel
+nextbtn.addEventListener("click", function () {
+    console.log(indicator)
+    if (index < maxIndex) {
+        index++;
+    } else {
+        index = 0;
+    }
+    carousel.style.transform = `translateX(${index * 33.33}%)`;
+    for (var i = 0; i < indicator.length; i++) {
+
+        indicator[i].style.backgroundImage = ""
+    }
+    indicator[index].style.backgroundImage = "linear-gradient(var(--color-primary), var(--color-secondary), var(--color-accent))";
+
+
+});
+
+indicator1.addEventListener("click", function () {
+    carousel.style.transform = `translateX(${(0) * 33.33}%`;
+    for (var i = 0; i < indicator.length; i++) {
+
+        indicator[i].style.backgroundImage = ""
+    }
+    //   indicator[0].style.backgroundImage="red"
+    indicator[0].style.backgroundImage = "linear-gradient(var(--color-primary), var(--color-secondary), var(--color-accent))"
+
+
+});
+
+indicator2.addEventListener("click", function () {
+    carousel.style.transform = `translateX(${(1) * 33.33}%`;
+    for (var i = 0; i < indicator.length; i++) {
+
+        indicator[i].style.backgroundImage = ""
+    }
+
+    indicator[1].style.backgroundImage = "linear-gradient(var(--color-primary), var(--color-secondary), var(--color-accent))"
+});
+
+indicator3.addEventListener("click", function () {
+    carousel.style.transform = `translateX(${(2) * 33.33}%`;
+    for (var i = 0; i < indicator.length; i++) {
+
+        indicator[i].style.backgroundImage = ""
+    }
+    indicator[2].style.backgroundImage = "linear-gradient(var(--color-primary), var(--color-secondary), var(--color-accent))"
+});
+
+indicator4.addEventListener("click", function () {
+    carousel.style.transform = `translateX(${(3) * 33.33}%`;
+    for (var i = 0; i < indicator.length; i++) {
+
+        indicator[i].style.backgroundImage = ""
+    }
+    indicator[3].style.backgroundImage = "linear-gradient(var(--color-primary), var(--color-secondary), var(--color-accent))"
+});
+
+prevbtn.addEventListener("click", function () {
+    if (index > 0) {
+        index--;
+    } else {
+        index = 3;
+    }
+    carousel.style.transform = `translateX(${index * 33.33}%)`;
+    for (var i = 0; i < indicator.length; i++) {
+
+        indicator[i].style.backgroundImage = ""
+    }
+    indicator[index].style.backgroundImage = "linear-gradient(var(--color-primary), var(--color-secondary), var(--color-accent))";
+});
+
+
+// for nav and tabs
+for (var i = 0; i < btns.length; i++) {
+     btns[i].classList.remove("active")
+    btns[i].addEventListener("click", function () {
+        var btncat = this.dataset.filter;
+        this.classList.add("active");
+        for (var j = 0; j < cards.length; j++) {
+
+            var cardCat = cards[j].dataset.category;
+
+            if (btncat === "all" || btncat === cardCat) {
+                cards[j].style.display = "block";
+            } else {
+                cards[j].style.display = "none";
+            }
+
+        }
+    })
+}
 
 
 
-
-
-
-
-// han.addEventListener('click', function () {
-//     console.log("hiiiiiiiiiiiiii")
-//     allbtn.classList.remove("active")
-//     allbtn.ariaPressed = "false"
-//     webbtn.classList.add("active")
-//     han.classList.add("active")
-//     han.ariaPressed = "true"
-//     // port.classList.add("hidden")
-//     const tabId = han.dataset.tab;
-//     document.getElementById(tabId).classList.add("active");
-
-// })
 
